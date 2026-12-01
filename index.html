@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirKita - Kalkulator Air Sekolah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <a class="logo" href="#top"><span class="logo-icon">💧</span> AirKita</a>
+    <div class="nav-links">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#data">Data</a>
+      <a href="#analisis">Analisis</a>
+      <a href="#simulasi">Simulasi</a>
+    </div>
+    <button type="button" id="tema" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">🌙</button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span>
+    <div class="hero-text">
+      <p class="chip">Proyek STEM • XII PPLG</p>
+      <h1>Ukur. Analisis. <span>Hemat.</span></h1>
+      <p class="sub">Audit debit dan konsumsi air di lingkungan sekolah, lengkap dengan simulasi penghematan.</p>
+    </div>
+    <svg class="wave" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 C1400,100 1600,20 1800,60 C2000,100 2200,20 2400,60 L2400,120 L0,120 Z"/>
+    </svg>
+  </header>
+
+  <main class="container">
+
+    <!-- RINGKASAN -->
+    <section class="grid-4 reveal" id="ringkasan">
+      <div class="card stat">
+        <div class="stat-icon">🚰</div>
+        <div><span>Total per Hari</span><strong id="totalHarian">0 L</strong></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-icon">🗓️</div>
+        <div><span>Total per Bulan</span><strong id="totalBulanan">0 m³</strong></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-icon">⚠️</div>
+        <div><span>Fasilitas Terboros</span><strong id="terboros">-</strong></div>
+      </div>
+      <div class="card stat">
+        <div class="stat-icon">💰</div>
+        <div><span>Estimasi Biaya/Bulan</span><strong id="biaya">Rp 0</strong></div>
+      </div>
+    </section>
+
+    <div class="insight reveal" id="insight">💡 Tambahkan data fasilitas untuk melihat rekomendasi.</div>
+
+    <!-- INPUT -->
+    <div class="grid-2 reveal" id="data">
+      <section class="card">
+        <h2><span class="num">1</span> Hitung Debit (Q)</h2>
+        <p class="hint">Q = (Volume ÷ Waktu isi) × 60</p>
+        <label>Volume wadah (Liter)
+          <input type="text" inputmode="decimal" id="volWadah" value="1">
+        </label>
+        <label>Waktu pengisian (detik)
+          <input type="text" inputmode="decimal" id="waktuIsi" placeholder="mis. 8,5">
+        </label>
+        <button type="button" id="btnHitungQ" class="btn">Hitung Debit</button>
+        <p class="result" id="hasilQ">Q = - L/menit</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span> Tambah Fasilitas</h2>
+        <form id="formFasilitas" novalidate>
+          <label>Nama fasilitas &amp; lokasi
+            <input type="text" id="nama" placeholder="mis. Wudu Masjid Sekolah" required>
+          </label>
+          <label>Kategori
+            <select id="kategori">
+              <option>Wudu</option><option>Toilet</option><option>Cuci Tangan</option>
+              <option>Kantin</option><option>Taman</option><option>Lainnya</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Debit Q (L/menit)<input type="text" inputmode="decimal" id="debit" placeholder="mis. 6,5" required></label>
+            <label>Durasi t (menit/org)<input type="text" inputmode="decimal" id="durasi" placeholder="mis. 1,5" required></label>
+          </div>
+          <div class="row">
+            <label>Frekuensi f (kali/hari)<input type="text" inputmode="decimal" id="frek" placeholder="mis. 2" required></label>
+            <label>Pengguna n (orang/hari)<input type="text" inputmode="decimal" id="pengguna" placeholder="mis. 150" required></label>
+          </div>
+          <button type="submit" class="btn">+ Tambah Fasilitas</button>
+          <p class="error" id="pesanError"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- TABEL -->
+    <section class="card reveal">
+      <div class="toolbar">
+        <h2><span class="num">3</span> Tabel Konsumsi Air Harian</h2>
+        <div class="filters">
+          <input type="text" id="cari" placeholder="🔍 Cari fasilitas...">
+          <select id="filterKategori"><option value="Semua">Semua kategori</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th><th>Fasilitas</th><th>Kategori</th><th>Q (L/mnt)</th>
+              <th>t (mnt)</th><th>f</th><th>n</th><th>V (L/hari)</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="isiTabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ANALISIS -->
+    <div class="grid-2 reveal" id="analisis">
+      <section class="card">
+        <h2><span class="num">4</span> Perbandingan Fasilitas</h2>
+        <div id="grafik"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">5</span> Komposisi Kategori</h2>
+        <div class="donut-wrap">
+          <div class="donut" id="donut">
+            <div class="donut-hole"><b id="donutTotal">0</b><span>L/hari</span></div>
+          </div>
+          <ul class="legend" id="legendDonut"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- FUNGSI LINEAR -->
+    <section class="card reveal">
+      <h2><span class="num">6</span> Fungsi Linear</h2>
+      <p class="hint">f(x) = mx + c, dengan x = jumlah hari sekolah</p>
+      <div class="grid-2 linear">
+        <label>Kebocoran tetap / cadangan awal c (Liter)
+          <input type="text" inputmode="decimal" id="nilaiC" value="0">
+        </label>
+        <div>
+          <p class="result" id="persamaan">f(x) = 0x + 0</p>
+          <p class="hint" id="gradien">Gradien (m) = 0 L/hari</p>
+          <p class="hint" id="f22">f(22) = 0 L</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULASI -->
+    <section class="card reveal" id="simulasi">
+      <div class="toolbar">
+        <h2><span class="num">7</span> Simulasi “Bagaimana Jika?”</h2>
+        <button type="button" id="btnReset" class="btn ghost">↺ Reset</button>
+      </div>
+      <div class="grid-3">
+        <label>Terapkan ke kategori
+          <select id="simKategori"></select>
+        </label>
+        <label>Penurunan debit: <b id="labelDebit">0%</b>
+          <input type="range" id="simDebit" min="0" max="50" step="1" value="0">
+        </label>
+        <label>Pengurangan durasi: <b id="labelDurasi">0 menit</b>
+          <input type="range" id="simDurasi" min="0" max="3" step="0.5" value="0">
+        </label>
+      </div>
+
+      <div class="grid-3 sim-out">
+        <div class="stat-mini"><span>Air bulanan awal</span><strong id="simAwal">0 m³</strong></div>
+        <div class="stat-mini"><span>Air bulanan baru</span><strong id="simBaru">0 m³</strong></div>
+        <div class="stat-mini good"><span>Penghematan</span><strong id="simHemat">0%</strong></div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-row"><span>Awal</span><div class="bar-bg"><div class="bar-fill" id="barAwal"></div></div></div>
+        <div class="compare-row"><span>Baru</span><div class="bar-bg"><div class="bar-fill hemat" id="barBaru"></div></div></div>
+      </div>
+      <p class="hint" id="tips"></p>
+    </section>
+
+  </main>
+
+  <footer>AirKita • Dibuat oleh kelompok kami • Proyek STEM XII PPLG</footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
