@@ -239,19 +239,165 @@ footer { text-align: center; color: var(--muted); padding: 10px 16px 30px; font-
 
 /* ===== RESPONSIF ===== */
 @media (max-width: 860px) {
-  .grid-4 { grid-template-columns: 1fr 1fr; }
-  .grid-2 { grid-template-columns: 1fr; }
-  .grid-3 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .hero { padding: 110px 20px 130px; }
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* menu pindah ke baris kedua dan bisa digeser */
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 16px;
+  }
+  .logo {
+    order: 1;
+  }
+  .icon-btn {
+    order: 2;
+    margin-left: auto;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-links a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  html {
+    scroll-padding-top: 110px;
+  }
+  .hero {
+    padding: 150px 20px 120px;
+  }
+  .container {
+    margin-top: -60px;
+  }
 }
+
 @media (max-width: 520px) {
-  .grid-4 { grid-template-columns: 1fr; }
-  .row { grid-template-columns: 1fr; }
-  .filters input, .filters select { width: 100%; }
-  .filters { width: 100%; }
+  .grid-4 {
+    gap: 10px;
+  }
+  .stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 14px 10px;
+  }
+  .stat strong {
+    font-size: 1.05rem;
+  }
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .row {
+    gap: 10px;
+  }
+
+  /* 16px mencegah zoom otomatis di iPhone */
+  input,
+  select {
+    font-size: 16px;
+  }
+  #btnHitungQ {
+    width: 100%;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+  .filters,
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+  .donut-wrap {
+    flex-direction: column;
+  }
+  .hapus {
+    padding: 8px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+  }
+  .toasts {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+
+/* ===== FIX MOBILE ===== */
+
+/* cegah halaman melebar melebihi layar */
+html,
+body {
+  overflow-x: hidden;
+}
+.container {
+  grid-template-columns: minmax(0, 1fr);
+}
+.container > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > * {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* rata tengah di HP */
+@media (max-width: 520px) {
+  .container {
+    padding: 0 14px 32px;
+  }
+  .stat {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 14px 10px;
+  }
+  .card h2 {
+    justify-content: center;
+  }
+  .hint,
+  .result,
+  .error {
+    text-align: center;
+  }
+  .btn {
+    width: 100%;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters,
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
 }
